@@ -16,10 +16,15 @@ if(wire('input')->post('task_content')){
 	$board_id=(int)wire('input')->post('board_id');
 
 	$task_id=$this->task_add($board_id,$deck_id,$task_content);
-	
+
+	$file_errors = $this->files_add_uploads((int) $task_id);
+
 	// get the task back and grab the markup
 	$task=$this->task_from_id($task_id);
-	
+	if(is_array($task)){
+		$task['file_errors'] = $file_errors;
+	}
+
 	$response.=$this->task_markup($task);
 
 	// and also add a new form;

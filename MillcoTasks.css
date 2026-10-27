@@ -38,7 +38,7 @@
 	justify-content: center;
 }
 
-.mt_icon{
+.mt_icon {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -90,7 +90,7 @@
 
 
 .deck_handle:hover {
-	color:var(--mt_theme);
+	color: var(--mt_theme);
 }
 
 .mt_task {
@@ -104,6 +104,13 @@
 	gap: 4px;
 }
 
+.mt_reply_content {
+
+	a {
+		text-decoration: underline;
+	}
+}
+
 .mt_task_actions {
 	display: flex;
 	justify-content: end;
@@ -111,7 +118,7 @@
 	align-items: center;
 }
 
-.mt_button{
+.mt_button {
 	border: 1px solid var(--mt_grey_mid);
 	background: var(--mt_theme);
 	border-radius: 4px;
@@ -120,34 +127,34 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 4px;	
+	gap: 4px;
 	cursor: pointer;
 }
 
-.mt_task_comments_button{
-	border:0 !important;
+.mt_task_comments_button {
+	border: 0 !important;
 	background: transparent;
 	padding: 0;
-	color:var(--mt_grey_dark);
+	color: var(--mt_grey_dark);
 }
 
 .mt_task_comments_button:focus,
-.mt_task_comments_button:hover{
-		outline: none;
-		color: var(--mt_theme);
-		background-color: var(--mt_grey_light);
-	  }
+.mt_task_comments_button:hover {
+	outline: none;
+	color: var(--mt_theme);
+	background-color: var(--mt_grey_light);
+}
 
-.mt_task_comments_button > svg{
+.mt_task_comments_button>svg {
 	width: 20px;
 	height: 20px;
 }
 
-.mt_replies_slot.is-hidden{
+.mt_replies_slot.is-hidden {
 	display: none;
 }
 
-.mt_replies{
+.mt_replies {
 
 	border-top: 1px dotted var(--mt_grey_mid);
 	background-color: var(--mt_grey_very_light);
@@ -156,19 +163,19 @@
 	gap: var(--mt_gap_small);
 }
 
-.mt_replies_header{
+.mt_replies_header {
 	font-weight: 700;
 	font-size: 0.75rem;
 	color: var(--mt_grey_dark);
 }
 
-.mt_replies_list{
+.mt_replies_list {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
 }
 
-.mt_reply{
+.mt_reply {
 	border: 1px solid var(--mt_grey_mid);
 	background-color: var(--mt_pale);
 	border-radius: 6px;
@@ -176,7 +183,7 @@
 	cursor: pointer;
 }
 
-.mt_reply_meta{
+.mt_reply_meta {
 	font-size: 0.625rem;
 	color: var(--mt_grey_mid);
 	display: flex;
@@ -184,7 +191,7 @@
 	gap: 0.5rem;
 }
 
-.mt_reply_form textarea{
+.mt_reply_form textarea {
 	width: 100%;
 	min-height: 6rem;
 	padding: 0.5rem;
@@ -193,7 +200,7 @@
 	font-family: sans-serif;
 }
 
-.mtrf_butts{
+.mtrf_butts {
 	display: flex;
 	justify-content: end;
 	gap: var(--mt_gap_small);
@@ -202,14 +209,14 @@
 
 .mt_task_content {
 	border: 2px dotted white;
-	padding:2px;
+	padding: 2px;
 	border-radius: 3px;
 	font-size: 0.875rem;
 	font-weight: 400;
 	overflow: auto;
 }
 
-.mt_task_content:hover{
+.mt_task_content:hover {
 	border-color: var(--mt_grey_light);
 }
 
@@ -277,7 +284,103 @@
 	transition: var(--transition);
 }
 
-.pw .mt_button_icon:focus{
+.pw .mt_button_icon:focus {
 	background-color: var(--pw-main-color);
 	border-color: var(--pw-main-color);
+}
+
+.mt_task_files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.mt_task_files:empty {
+	display: none;
+}
+
+.mt_task_file {
+	position: relative;
+	border: 1px solid var(--mt_grey_mid);
+	border-radius: 3px;
+	background: var(--mt_grey_light);
+}
+
+.mt_task_file_link {
+	display: block;
+	cursor: zoom-in;
+}
+
+.mt_task_file img {
+	display: block;
+	width: 96px;
+	height: 72px;
+	object-fit: contain;
+	object-position: center;
+	background: var(--mt_grey_light);
+}
+
+.mt_file_remove {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	line-height: 1;
+	font-size: 0.875rem;
+	border-radius: 3px;
+	background: var(--mt_pale);
+	color: var(--mt_dark);
+}
+
+.mt_file_pick {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 0.75rem;
+	color: var(--mt_grey_dark);
+}
+
+.mt_task_file_input {
+	font-size: 0.75rem;
+	max-width: 100%;
+}
+
+.mt_file_hint {
+	color: var(--mt_grey_mid);
+}
+
+.mt_file_error {
+	flex-basis: 100%;
+	margin: 0;
+	color: #8a1f1f;
+	font-size: 0.75rem;
+}
+
+.mt_file_dialog {
+	max-width: calc(100vw - 2rem);
+	max-height: calc(100vh - 2rem);
+	border: 0;
+	padding: 0.5rem;
+	background: var(--mt_pale);
+}
+
+.mt_file_dialog img {
+	display: block;
+	max-width: calc(100vw - 3rem);
+	max-height: calc(100vh - 5rem);
+}
+
+.mt_file_dialog::backdrop {
+	background: rgba(0, 0, 0, 0.72);
+}
+
+.mt_file_dialog_close {
+	margin-bottom: 0.5rem;
+	border: 1px solid var(--mt_grey_dark);
+	border-radius: 4px;
+	background: var(--mt_pale);
+	color: var(--mt_dark);
+	cursor: pointer;
 }

@@ -17,8 +17,13 @@ if(wire('input')->post('task_id')){
 	// update task
 	$this->task_update($task_id,$task_content);
 
+	$file_errors = $this->files_add_uploads($task_id);
+
 	// just load it again in the right format
 	$task=$this->task_from_id($task_id);
+	if(is_array($task)){
+		$task['file_errors'] = $file_errors;
+	}
 
 	// and send back the markup.
 	$response=$this->task_markup($task);
