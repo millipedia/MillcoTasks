@@ -5,6 +5,9 @@ namespace ProcessWire;
 /**
  * 
  * Add a new task.
+ * 
+ * @var \ProcessWire\MillcoTasks $this
+ * 
  */
 
 $response='';
@@ -35,7 +38,7 @@ if(wire('input')->post('task_content')){
 }else{
 	$response='missing task content';
 	// and also add a new form;
-	$response.= $this->task_form(-1,$board_id,$deck_id);
+	$response.= $this->task_form(-1);
 
 }
 
